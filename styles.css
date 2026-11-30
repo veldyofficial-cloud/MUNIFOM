@@ -15,3 +15,8 @@
 .gif-frame{position:relative;width:min(100%,350px);aspect-ratio:1;background:#fff;border:8px solid #fff;border-radius:26px;overflow:hidden;box-shadow:20px 24px 0 #071e3460;transform:rotate(-4deg)}
 .gif-frame img{position:absolute;left:50%;top:50%;width:200%;height:200%;max-width:none;transform:translate(-50%,-50%)}
 @media(max-width:760px){.intro-art{min-height:270px;padding:25px 35px 45px}.gif-frame{width:min(75vw,255px);border-width:6px;border-radius:18px}}
+
+.intro h1{font-size:clamp(37px,3.8vw,58px)}
+@media(max-width:760px){.intro h1{font-size:clamp(31px,8.4vw,45px)}}
+@media(min-width:761px) and (max-width:860px){.intro h1{font-size:32px}}
+@media(max-width:360px){.eyebrow{font-size:11px;letter-spacing:.08em}}
