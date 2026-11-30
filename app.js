@@ -23,10 +23,7 @@ function showError(message, element) {
 function getSubmission() {
   const data = new FormData(form);
   return {
-    parentName: String(data.get('parentName') || '').trim(),
     phone: String(data.get('phone') || '').trim(),
-    location: String(data.get('location') || '').trim(),
-    childInfo: String(data.get('childInfo') || '').trim(),
     interests: data.getAll('interests').map(String),
     expectation: String(data.get('expectation') || ''),
     notes: String(data.get('notes') || '').trim(),
@@ -34,15 +31,7 @@ function getSubmission() {
 }
 
 function validate(submission) {
-  const required = [
-    ['parentName', '학부모님 성함을 입력해 주세요.'],
-    ['phone', '연락 받으실 번호를 입력해 주세요.'],
-    ['location', '현재 거주 중인 국가와 도시를 입력해 주세요.'],
-    ['childInfo', '자녀의 연령(학년) 및 성별을 입력해 주세요.'],
-  ];
-  for (const [name, message] of required) {
-    if (!submission[name]) return [message, form.elements[name]];
-  }
+  if (!submission.phone) return ['문의하실 때 사용한 전화번호를 입력해 주세요.', form.elements.phone];
   if (!/^[+\d][\d\s()+-]{7,29}$/.test(submission.phone)) return ['연락처를 확인해 주세요.', form.elements.phone];
   if (!submission.interests.length) return ['아이의 관심사를 하나 이상 선택해 주세요.', form.querySelector('[data-required-group="interests"]')];
   if (!submission.expectation) return ['이번 상담에서 기대하시는 변화를 선택해 주세요.', form.querySelector('[data-required-group="expectation"]')];
@@ -59,15 +48,16 @@ form.addEventListener('submit', async (event) => {
   if (invalid) return showError(...invalid);
 
   submitButton.disabled = true;
-  submitButton.textContent = '신청서를 보내고 있어요…';
+  submitButton.textContent = '아이의 이야기를 전달하고 있어요…';
   try {
     const response = await fetch('https://munifom-inquiry-api.veldy-1025.chatgpt.site/api/inquiries', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(submission),
     });
+    if (response.status === 404) return showError('해당 번호의 기존 문의를 찾지 못했습니다. 문의하실 때 사용한 번호를 확인해 주세요.', form.elements.phone);
+    if (response.status === 409) return showError('같은 번호의 문의가 여러 건 있습니다. 담당자에게 직접 알려주세요.', form.elements.phone);
     if (!response.ok) throw new Error('Submission failed');
-    document.querySelector('#success-name').textContent = submission.parentName;
     form.hidden = true;
     document.querySelector('#success').hidden = false;
     document.querySelector('#success').focus();
@@ -75,7 +65,7 @@ form.addEventListener('submit', async (event) => {
     showError('신청서를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.');
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = '1:1 맞춤 창작 로드맵 상담 신청 완료하기';
+    submitButton.textContent = '아이의 이야기 전달하기';
   }
 });
 
