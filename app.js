@@ -61,7 +61,7 @@ form.addEventListener('submit', async (event) => {
   submitButton.disabled = true;
   submitButton.textContent = '신청서를 보내고 있어요…';
   try {
-    const response = await fetch('/api/inquiries', {
+    const response = await fetch('https://munifom-inquiry-api.veldy-1025.chatgpt.site/api/inquiries', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(submission),
