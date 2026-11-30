@@ -58,14 +58,10 @@ form.addEventListener('submit', async (event) => {
   const invalid = validate(submission);
   if (invalid) return showError(...invalid);
 
-  // This endpoint is connected to the selected delivery service before publishing.
-  const endpoint = window.MUNIFOM_SUBMIT_URL;
-  if (!endpoint) return showError('상담 접수 연결을 준비 중입니다. 잠시 후 다시 시도해 주세요.');
-
   submitButton.disabled = true;
   submitButton.textContent = '신청서를 보내고 있어요…';
   try {
-    const response = await fetch(endpoint, {
+    const response = await fetch('/api/inquiries', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(submission),
