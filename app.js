@@ -50,13 +50,16 @@ form.addEventListener('submit', async (event) => {
   submitButton.disabled = true;
   submitButton.textContent = '아이의 이야기를 전달하고 있어요…';
   try {
-    const response = await fetch('https://munifom-inquiry-api.veldy-1025.chatgpt.site/api/inquiries', {
+    const response = await fetch('https://affinity-universe-studio.vercel.app/api/munifom', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(submission),
     });
-    if (response.status === 404) return showError('해당 번호의 기존 문의를 찾지 못했습니다. 문의하실 때 사용한 번호를 확인해 주세요.', form.elements.phone);
-    if (response.status === 409) return showError('같은 번호의 문의가 여러 건 있습니다. 담당자에게 직접 알려주세요.', form.elements.phone);
+    if (response.status === 400) {
+      const body = await response.json().catch(() => ({}));
+      return showError(body.error || '입력 내용을 확인해 주세요.');
+    }
+    if (response.status === 429) return showError('잠시 후 다시 시도해 주세요.');
     if (!response.ok) throw new Error('Submission failed');
     form.hidden = true;
     document.querySelector('#success').hidden = false;
