@@ -33,7 +33,7 @@ function getSubmission() {
 function validate(submission) {
   if (!submission.phone) return ['문의하실 때 사용한 전화번호를 입력해 주세요.', form.elements.phone];
   if (!/^[+\d][\d\s()+-]{7,29}$/.test(submission.phone)) return ['연락처를 확인해 주세요.', form.elements.phone];
-  if (!submission.interests.length) return ['아이의 관심사를 하나 이상 선택해 주세요.', form.querySelector('[data-required-group="interests"]')];
+  if (!submission.interests.length) return ['관심사를 하나 이상 선택해 주세요.', form.querySelector('[data-required-group="interests"]')];
   if (!submission.expectation) return ['이번 상담에서 기대하시는 변화를 선택해 주세요.', form.querySelector('[data-required-group="expectation"]')];
   return null;
 }
@@ -48,7 +48,7 @@ form.addEventListener('submit', async (event) => {
   if (invalid) return showError(...invalid);
 
   submitButton.disabled = true;
-  submitButton.textContent = '아이의 이야기를 전달하고 있어요…';
+  submitButton.textContent = '답변을 보내고 있어요…';
   try {
     const response = await fetch('https://affinity-universe-studio.vercel.app/api/munifom', {
       method: 'POST',
@@ -68,7 +68,7 @@ form.addEventListener('submit', async (event) => {
     showError('신청서를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.');
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = '아이의 이야기 전달하기';
+    submitButton.textContent = '답변 보내기';
   }
 });
 
