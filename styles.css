@@ -54,6 +54,8 @@ button { cursor: pointer; }
   line-height: 1.2;
 }
 
+.brand-name { white-space: nowrap; }
+
 .brand-mark img {
   display: block;
   width: 40px;
@@ -63,7 +65,7 @@ button { cursor: pointer; }
 }
 
 .header-note { color: var(--muted); }
-main, footer { width: min(896px, calc(100% - 48px)); margin-inline: auto; }
+main { width: min(896px, calc(100% - 48px)); margin: 0 auto 24px; }
 
 .intro, .form-shell {
   background: #fff;
@@ -90,9 +92,9 @@ main, footer { width: min(896px, calc(100% - 48px)); margin-inline: auto; }
   overflow-wrap: anywhere;
 }
 
-.intro-description { margin: 0; color: var(--muted); }
-.intro-description p { margin: 12px 0 0; word-break: keep-all; overflow-wrap: anywhere; }
-.intro-description p:first-child { margin-top: 16px; }
+.intro-description { margin: 0; color: var(--muted); line-height: 1.45; }
+.intro-description p { margin: 4px 0 0; word-break: keep-all; overflow-wrap: anywhere; }
+.intro-description p:first-child { margin-top: 8px; }
 
 .gif-frame {
   position: relative;
@@ -184,7 +186,7 @@ main, footer { width: min(896px, calc(100% - 48px)); margin-inline: auto; }
 .choice {
   position: relative;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   min-height: 48px;
   padding: 8px 12px;
@@ -207,7 +209,7 @@ main, footer { width: min(896px, calc(100% - 48px)); margin-inline: auto; }
   width: 20px;
   height: 20px;
   flex: none;
-  margin-top: 2px;
+  margin-top: 0;
   border: 1px solid #777f91;
   border-radius: 4px;
   background: white;
@@ -274,12 +276,10 @@ main, footer { width: min(896px, calc(100% - 48px)); margin-inline: auto; }
   font-size: var(--font-title);
 }
 
-footer { padding-block: 24px; color: var(--muted); }
-
 @media (max-width: 600px) {
   .site-header { padding-inline: 16px; }
   .header-note { display: none; }
-  main, footer { width: calc(100% - 24px); }
+  main { width: calc(100% - 24px); }
   .intro { margin-block: 16px; grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .intro h1 { font-size: 22px; }
   .intro-art { grid-row: 1; justify-self: end; }
