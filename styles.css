@@ -88,12 +88,10 @@ main { width: min(896px, calc(100% - 48px)); margin: 0 auto 24px; }
   font-size: var(--font-title);
   line-height: 1.4;
   font-weight: 700;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
 }
 
 .intro-description { margin: 0; color: var(--muted); line-height: 1.45; }
-.intro-description p { margin: 4px 0 0; word-break: keep-all; overflow-wrap: anywhere; }
+.intro-description p { margin: 4px 0 0; overflow-wrap: anywhere; }
 .intro-description p:first-child { margin-top: 8px; }
 
 .gif-frame {
@@ -129,11 +127,9 @@ main { width: min(896px, calc(100% - 48px)); margin: 0 auto 24px; }
   display: flex;
   gap: 5px;
   line-height: 1.5;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
 }
 
-.question legend > span:last-child { min-width: 0; }
+.question legend > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 
 .number { color: var(--blue); flex: none; }
 .question small {
@@ -168,7 +164,7 @@ main { width: min(896px, calc(100% - 48px)); margin: 0 auto 24px; }
 }
 .full-field textarea { min-height: 120px; resize: vertical; }
 ::placeholder { color: var(--muted); opacity: 1; }
-.help { clear: both; margin: 8px 0 0; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.help { clear: both; margin: 8px 0 0; color: var(--muted); overflow-wrap: anywhere; }
 .help.before-fields { margin: 0 0 16px; }
 .selection-notice {
   margin: 8px 0 0;
@@ -177,7 +173,6 @@ main { width: min(896px, calc(100% - 48px)); margin: 0 auto 24px; }
   border-radius: var(--radius);
   background: #fff8ed;
   color: #80510b;
-  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
@@ -193,12 +188,9 @@ main { width: min(896px, calc(100% - 48px)); margin: 0 auto 24px; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   cursor: pointer;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
 }
 
-.choice > span:last-child { min-width: 0; }
-
+.choice > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .choice:hover { background: var(--canvas); }
 .choice:has(input:checked) { border-color: var(--blue); background: var(--selected); }
 .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -209,7 +201,6 @@ main { width: min(896px, calc(100% - 48px)); margin: 0 auto 24px; }
   width: 20px;
   height: 20px;
   flex: none;
-  margin-top: 0;
   border: 1px solid #777f91;
   border-radius: 4px;
   background: white;
@@ -247,7 +238,7 @@ main { width: min(896px, calc(100% - 48px)); margin: 0 auto 24px; }
 }
 
 .form-end p, .success p { margin: 0 0 16px; color: var(--muted); }
-.success p { word-break: keep-all; overflow-wrap: anywhere; }
+.success p { overflow-wrap: anywhere; }
 .form-end button, .success button {
   min-height: 44px;
   padding: 8px 20px;
@@ -280,15 +271,13 @@ main { width: min(896px, calc(100% - 48px)); margin: 0 auto 24px; }
   .site-header { padding-inline: 16px; }
   .header-note { display: none; }
   main { width: calc(100% - 24px); }
-  .intro { margin-block: 16px; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .intro { margin-block: 16px; grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .intro h1 { font-size: 22px; }
   .intro-art { grid-row: 1; justify-self: end; }
   .gif-frame { width: 64px; }
   .intro, .form-heading, .question, .form-end, .success { padding-inline: 16px; }
   .field-grid { grid-template-columns: minmax(0, 1fr); }
-  .question legend { gap: 5px; }
   .question small { margin: 6px 0 0; font-size: 12px; }
   .full-field input, .full-field textarea { font-size: 16px; padding-inline: 12px; }
   .form-end button { width: 100%; }
 }
-
