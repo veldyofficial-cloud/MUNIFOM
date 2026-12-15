@@ -271,10 +271,41 @@ main { width: min(896px, calc(100% - 48px)); margin: 0 auto 24px; }
   .site-header { padding-inline: 16px; }
   .header-note { display: none; }
   main { width: calc(100% - 24px); }
-  .intro { margin-block: 16px; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .intro h1 { font-size: 22px; }
-  .intro-art { grid-row: 1; justify-self: end; }
-  .gif-frame { width: 64px; }
+
+  /* Keep the introduction text first, then feature the original character. */
+  .intro {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-block: 16px;
+    padding-top: 20px;
+    padding-bottom: 16px;
+  }
+  .intro-copy { width: 100%; min-width: 0; }
+  .intro h1 {
+    margin-bottom: 12px;
+    font-size: 21px;
+    line-height: 1.35;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .intro-description { font-size: 14px; line-height: 1.55; }
+  .intro-description p { margin-top: 8px; }
+  .intro-description p:first-child { margin-top: 0; }
+
+  /* Spacious character moment just before the questionnaire begins. */
+  .intro-art {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    margin-top: 20px;
+    padding-bottom: 4px;
+  }
+  .intro-art .gif-frame { width: min(176px, 50vw); }
+
   .intro, .form-heading, .question, .form-end, .success { padding-inline: 16px; }
   .field-grid { grid-template-columns: minmax(0, 1fr); }
   .question small { margin: 6px 0 0; font-size: 12px; }
