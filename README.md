@@ -1,20 +1,38 @@
 # MUNIFOM
 
-어피니티 유니버스 1:1 맞춤 창작 상담 문의폼입니다.
+어피니티 유니버스 | 맞춤 로드맵 사전 설문지입니다.
 
 공개 주소: https://veldyofficial-cloud.github.io/MUNIFOM/
 
-## 현재 상태
+## 설문 구성
 
-- 전화번호와 세 가지 질문으로 구성된 반응형 화면 및 필수 입력 검증 구현
-- 알림톡/문자 안내 문안은 [messages.md](messages.md)에 보관
-- 제출하면 접수 서버가 monday.com `🌐 AF DISTANCE FRIENDS` 보드 → `AF 그룹 대기 리스트` 그룹 → `문의폼` 항목 아래에 하위 아이템을 한 줄 추가합니다. (이름 `문의폼 응답 · 고객명 또는 번호`, CONTACT·DATE·상담내용·문의 채널=공식 홈페이지)
-- 접수 서버의 `MONDAY_API_TOKEN`은 서버 전용 비밀 변수로 보관합니다. 토큰은 GitHub 소스나 브라우저 파일에 넣지 않습니다.
-- 알림톡·문자 자동 발송은 발송 서비스가 연결될 때까지 대기 중이며, 현재는 제출 완료 화면을 표시합니다.
-- 접수 서버: https://affinity-universe-studio.vercel.app/api/munifom (Vercel, 소스: veldyofficial-cloud/affinity-universe-studio `lib/munifom.js`)
+- Q1: 신청자 성함과 연락처 (해외 국가번호 지원)
+- Q2: 수강생의 거주 국가 및 도시
+- Q3: 수강생 이름, 생년월일 6자리, 희망 수업 방식과 수업 언어
+- Q4: 관심 활동 (필수, 복수 선택)
+- Q5: 기대하는 성과 (필수, 최대 2개)
+- Q6: 평소 성향 (필수, 단일 선택)
+- Q7: 거주 지역 현지 시간 기준의 희망 요일 및 시간 (필수), 그 외 가능한 일정 (선택)
+- Q8: 상담 전 전달 사항과 질문 (선택)
+
+기타를 선택한 항목은 직접 입력해야 합니다. 생년월일은 앞자리 0이 보존되는 YYMMDD 문자열로 전달하며, 실제 월·일을 확인합니다. 선택 해제된 기타 입력은 제출에서 제외합니다.
+
+## 접수 연결
+
+- 요청 형식은 `schemaVersion: 2`입니다. 새 필드는 신청자, 거주지, 수강생, 수업 방식·언어, 관심 활동, 기대 성과, 성향, 일정, 전달 사항입니다.
+- 제출하면 접수 서버가 monday.com `🌐 AF DISTANCE FRIENDS` 보드 → `AF 그룹 대기 리스트` 그룹 → `문의폼` 항목 아래에 하위 아이템을 추가합니다.
+- 하위 아이템명은 `문의폼 응답 · 신청자 성함`이며, CONTACT·DATE·상담내용·문의 채널(공식 홈페이지)에 저장합니다. Q1~Q8 전체 응답은 상담내용에 포함합니다.
+- 접수 서버: https://affinity-universe-studio.vercel.app/api/munifom
+- 서버 소스: `veldyofficial-cloud/affinity-universe-studio`의 `lib/munifom.js`.
+- 서버가 `{ ok: true }`를 반환한 뒤에만 제출 완료 화면을 표시합니다. 전송 중에는 중복 제출을 막으며, 실패하면 입력 내용을 유지합니다.
+- 접수 서버의 `MONDAY_API_TOKEN`은 서버 전용 비밀 변수로 보관합니다.
+- 알림톡·문자 자동 발송은 연결되어 있지 않습니다. `messages.md`는 별도로 보관한 안내 문안입니다.
+
+## 배포
+
+기존 폼과 새 폼을 함께 받는 접수 서버를 먼저 배포한 뒤 GitHub Pages 화면을 배포합니다. 화면 변경 시 HTML의 CSS·JS 버전을 함께 갱신합니다.
 
 ## 로컬 미리보기
 
-`python -m http.server 8765` 실행 후 `http://localhost:8765`에 접속합니다.
+`python -m http.server 8765` 실행 후 `http://localhost:8765`에 접속합니다. 실제 접수 API는 공개 페이지의 출처만 허용합니다.
 
-학부모와 자녀의 연락처 및 정보를 다루므로, 배포 환경에서 `MONDAY_API_TOKEN`을 서버 전용 비밀 변수로 설정해야 합니다.

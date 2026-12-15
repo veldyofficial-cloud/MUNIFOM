@@ -86,9 +86,13 @@ main, footer { width: min(896px, calc(100% - 48px)); margin-inline: auto; }
   font-size: var(--font-title);
   line-height: 1.4;
   font-weight: 700;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .intro-description { margin: 0; color: var(--muted); }
+.intro-description p { margin: 12px 0 0; word-break: keep-all; overflow-wrap: anywhere; }
+.intro-description p:first-child { margin-top: 16px; }
 
 .gif-frame {
   position: relative;
@@ -123,7 +127,11 @@ main, footer { width: min(896px, calc(100% - 48px)); margin-inline: auto; }
   display: flex;
   gap: 12px;
   line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
+
+.question legend > span:last-child { min-width: 0; }
 
 .number { color: var(--blue); flex: none; }
 .question small {
@@ -139,6 +147,14 @@ main, footer { width: min(896px, calc(100% - 48px)); margin-inline: auto; }
 .question small.optional { background: var(--canvas); color: var(--muted); }
 
 .full-field, .choices { display: block; clear: both; }
+.full-field { min-width: 0; }
+.field-grid, .field-stack { display: grid; gap: 16px; clear: both; }
+.field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.field-label { display: block; margin-bottom: 6px; font-weight: 500; }
+.field-optional { margin-left: 4px; color: var(--muted); font-size: 13px; font-weight: 400; }
+.question-group { margin-top: 24px; clear: both; }
+.question-group h3 { margin: 0 0 10px; font-size: 15px; font-weight: 600; }
+.other-field { margin-top: 12px; }
 .full-field input, .full-field textarea {
   display: block;
   width: 100%;
@@ -150,21 +166,36 @@ main, footer { width: min(896px, calc(100% - 48px)); margin-inline: auto; }
 }
 .full-field textarea { min-height: 120px; resize: vertical; }
 ::placeholder { color: var(--muted); opacity: 1; }
-.help { margin: 8px 0 0; color: var(--muted); }
+.help { clear: both; margin: 8px 0 0; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
+.help.before-fields { margin: 0 0 16px; }
+.selection-notice {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #edc68a;
+  border-radius: var(--radius);
+  background: #fff8ed;
+  color: #80510b;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
 
 .choices { display: grid; gap: 8px; }
 
 .choice {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   min-height: 48px;
   padding: 8px 12px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   cursor: pointer;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
+
+.choice > span:last-child { min-width: 0; }
 
 .choice:hover { background: var(--canvas); }
 .choice:has(input:checked) { border-color: var(--blue); background: var(--selected); }
@@ -176,6 +207,7 @@ main, footer { width: min(896px, calc(100% - 48px)); margin-inline: auto; }
   width: 20px;
   height: 20px;
   flex: none;
+  margin-top: 2px;
   border: 1px solid #777f91;
   border-radius: 4px;
   background: white;
@@ -213,6 +245,7 @@ main, footer { width: min(896px, calc(100% - 48px)); margin-inline: auto; }
 }
 
 .form-end p, .success p { margin: 0 0 16px; color: var(--muted); }
+.success p { word-break: keep-all; overflow-wrap: anywhere; }
 .form-end button, .success button {
   min-height: 44px;
   padding: 8px 20px;
@@ -247,8 +280,15 @@ footer { padding-block: 24px; color: var(--muted); }
   .site-header { padding-inline: 16px; }
   .header-note { display: none; }
   main, footer { width: calc(100% - 24px); }
-  .intro { margin-block: 16px; gap: 12px; }
+  .intro { margin-block: 16px; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .intro h1 { font-size: 22px; }
+  .intro-art { grid-row: 1; justify-self: end; }
   .gif-frame { width: 64px; }
   .intro, .form-heading, .question, .form-end, .success { padding-inline: 16px; }
+  .field-grid { grid-template-columns: minmax(0, 1fr); }
+  .question legend { gap: 8px; }
+  .question small { margin: 6px 0 0; font-size: 12px; }
+  .full-field input, .full-field textarea { font-size: 16px; padding-inline: 12px; }
   .form-end button { width: 100%; }
 }
+
