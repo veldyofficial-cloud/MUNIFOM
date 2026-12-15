@@ -280,7 +280,7 @@ main { width: min(896px, calc(100% - 48px)); margin: 0 auto 24px; }
     gap: 0;
     margin-block: 16px;
     padding-top: 20px;
-    padding-bottom: 16px;
+    padding-bottom: 32px;
   }
   .intro-copy { width: 100%; min-width: 0; }
   .intro h1 {
@@ -302,9 +302,9 @@ main { width: min(896px, calc(100% - 48px)); margin: 0 auto 24px; }
     justify-content: center;
     align-self: center;
     margin-top: 20px;
-    padding-bottom: 4px;
+    padding-bottom: 8px;
   }
-  .intro-art .gif-frame { width: min(176px, 50vw); }
+  .intro-art .gif-frame { width: min(224px, 58vw); }
 
   .intro, .form-heading, .question, .form-end, .success { padding-inline: 16px; }
   .field-grid { grid-template-columns: minmax(0, 1fr); }
