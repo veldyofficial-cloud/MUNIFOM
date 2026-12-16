@@ -110,7 +110,6 @@ function validate(submission) {
     || phoneDigits.length < 7 || phoneDigits.length > 15) {
     return ['연락처를 확인해 주세요. 해외 연락처는 국가번호를 포함해 주세요.', field('phone')];
   }
-  if (!submission.location) return ['거주 국가 및 도시를 입력해 주세요.', field('location')];
   if (!submission.studentName) return ['수강생 이름을 입력해 주세요.', field('studentName')];
   if (!validBirthDate(submission.birthDate)) return ['생년월일을 실제 날짜의 숫자 6자리로 입력해 주세요. 예: 150317', field('birthDate')];
   if (!submission.classType) return ['희망 수업 방식을 선택해 주세요.', group('classType')];

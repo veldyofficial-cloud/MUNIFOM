@@ -7,7 +7,7 @@
   <meta name="description" content="어피니티 유니버스 맞춤 로드맵 사전 설문지. 수강생의 관심사와 성장 속도에 맞는 창작 로드맵을 준비합니다.">
   <title>어피니티 유니버스 | 맞춤 로드맵 사전 설문지</title>
   <link rel="stylesheet" href="styles.css?v=20261215-7">
-  <script src="app.js?v=20261215-1" defer></script>
+  <script src="app.js?v=20261216-1" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -18,7 +18,7 @@
   <main>
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-copy">
-        <h1 id="page-title">어피니티유니버스 | 저희에게 이야기를 들려주세요.</h1>
+        <h1 id="page-title">어피니티유니버스 | 우리에게 이야기를 들려주세요.</h1>
       </div>
       <div class="intro-art" aria-hidden="true"><div class="gif-frame"><img src="hero-original.gif" alt=""></div></div>
     </section>
@@ -45,16 +45,7 @@
         </fieldset>
 
         <fieldset class="question">
-          <legend><span class="number">Q2.</span><span>수강생이 현재 거주하는 국가와 도시를 알려주세요. <small>필수 · 단답형</small></span></legend>
-          <label class="full-field" for="location">
-            <span class="field-label">거주 국가 및 도시</span>
-            <input id="location" name="location" type="text" placeholder="예: 대한민국 서울 / 미국 LA / 캐나다 토론토" required maxlength="160" aria-describedby="location-help">
-          </label>
-          <p id="location-help" class="help">거주 지역의 시차를 고려하여 참여 가능한 라이브 클래스 시간을 안내해 드립니다.</p>
-        </fieldset>
-
-        <fieldset class="question">
-          <legend><span class="number">Q3.</span><span>수강생의 기본 정보와 희망하는 수업 방식을 알려주세요. <small>필수 · 단답형 및 단일 선택</small></span></legend>
+          <legend><span class="number">Q2.</span><span>수강생의 기본 정보와 희망하는 수업 방식을 알려주세요. <small>필수 · 단답형 및 단일 선택</small></span></legend>
           <div class="field-grid">
             <label class="full-field" for="student-name">
               <span class="field-label">수강생 이름</span>
@@ -81,13 +72,14 @@
             <div class="choices" data-required-group="classLanguage" role="radiogroup" aria-labelledby="class-language-label" aria-required="true">
               <label class="choice"><input type="radio" name="classLanguage" value="한국어" required><span class="choice-box" aria-hidden="true"></span><span>한국어</span></label>
               <label class="choice"><input type="radio" name="classLanguage" value="영어" required><span class="choice-box" aria-hidden="true"></span><span>영어</span></label>
+              <label class="choice"><input type="radio" name="classLanguage" value="한국어/영어 모두 가능" required><span class="choice-box" aria-hidden="true"></span><span>한국어/영어 모두 가능</span></label>
               <label class="choice"><input type="radio" name="classLanguage" value="상담 후 결정" required><span class="choice-box" aria-hidden="true"></span><span>상담 후 결정</span></label>
             </div>
           </div>
         </fieldset>
 
         <fieldset class="question">
-          <legend id="interests-label"><span class="number">Q4.</span><span>수강생이 평소 관심을 보이거나 즐겨 참여하는 활동은 무엇인가요? <small>필수 · 복수 선택 가능</small></span></legend>
+          <legend id="interests-label"><span class="number">Q3.</span><span>수강생이 평소 관심을 보이거나 즐겨 참여하는 활동은 무엇인가요? <small>필수 · 복수 선택 가능</small></span></legend>
           <div class="choices" data-required-group="interests" role="group" aria-labelledby="interests-label">
             <label class="choice"><input type="checkbox" name="interests" value="그림 그리기, 만들기 등 시각적인 표현 활동"><span class="choice-box" aria-hidden="true"></span><span>그림 그리기, 만들기 등 시각적인 표현 활동</span></label>
             <label class="choice"><input type="checkbox" name="interests" value="캐릭터 창작, 스토리 구성, 글쓰기 등 창의적인 표현 활동"><span class="choice-box" aria-hidden="true"></span><span>캐릭터 창작, 스토리 구성, 글쓰기 등 창의적인 표현 활동</span></label>
@@ -104,7 +96,7 @@
         </fieldset>
 
         <fieldset class="question">
-          <legend id="expectations-label"><span class="number">Q5.</span><span>이번 클래스를 통해 가장 기대하는 성과는 무엇인가요? <small>필수 · 복수 선택 가능, 최대 2개</small></span></legend>
+          <legend id="expectations-label"><span class="number">Q4.</span><span>이번 클래스를 통해 가장 기대하는 성과는 무엇인가요? <small>필수 · 복수 선택 가능, 최대 2개</small></span></legend>
           <div class="choices" data-required-group="expectations" role="group" aria-labelledby="expectations-label" aria-describedby="expectations-count expectations-limit">
             <label class="choice"><input type="checkbox" name="expectations" value="창의적 사고와 자기표현 능력 — 스스로 아이디어를 기획하고 자신만의 방식으로 표현하는 것"><span class="choice-box" aria-hidden="true"></span><span>창의적 사고와 자기표현 능력 — 스스로 아이디어를 기획하고 자신만의 방식으로 표현하는 것</span></label>
             <label class="choice"><input type="checkbox" name="expectations" value="창작 결과물과 성취 경험 — 나만의 그림책 출간, 캐릭터 디자인 등 작품을 완성하는 것"><span class="choice-box" aria-hidden="true"></span><span>창작 결과물과 성취 경험 — 나만의 그림책 출간, 캐릭터 디자인 등 작품을 완성하는 것</span></label>
@@ -124,7 +116,7 @@
         </fieldset>
 
         <fieldset class="question">
-          <legend id="personality-label"><span class="number">Q6.</span><span>수강생의 평소 성향은 어떤 편인가요? <small>필수 · 단일 선택</small></span></legend>
+          <legend id="personality-label"><span class="number">Q5.</span><span>수강생의 평소 성향은 어떤 편인가요? <small>필수 · 단일 선택</small></span></legend>
           <div class="choices" data-required-group="personality" role="radiogroup" aria-labelledby="personality-label" aria-required="true">
             <label class="choice"><input type="radio" name="personality" value="차분하고 신중한 편입니다." required><span class="choice-box" aria-hidden="true"></span><span>차분하고 신중한 편입니다.</span></label>
             <label class="choice"><input type="radio" name="personality" value="활발하고 자기표현에 적극적인 편입니다." required><span class="choice-box" aria-hidden="true"></span><span>활발하고 자기표현에 적극적인 편입니다.</span></label>
@@ -138,7 +130,7 @@
         </fieldset>
 
         <fieldset class="question">
-          <legend><span class="number">Q7.</span><span>정규 수업은 주 1회 고정 일정으로 진행됩니다. 참여 가능한 요일과 시간대를 알려주세요. <small>필수 · 단답형</small></span></legend>
+          <legend><span class="number">Q6.</span><span>정규 수업은 주 1회 고정 일정으로 진행됩니다. 참여 가능한 요일과 시간대를 알려주세요. <small>필수 · 단답형</small></span></legend>
           <p id="schedule-timezone-help" class="help before-fields">수강생이 거주하는 지역의 현지 시간 기준으로 작성해 주세요.</p>
           <div class="field-stack">
             <label class="full-field" for="preferred-schedule">
@@ -154,7 +146,7 @@
         </fieldset>
 
         <fieldset class="question">
-          <legend><span class="number">Q8.</span><span>상담 전에 미리 전달하고 싶은 사항이나 궁금한 점이 있으신가요? <small class="optional">선택 · 자유 서술형</small></span></legend>
+          <legend><span class="number">Q7.</span><span>상담 전에 미리 전달하고 싶은 사항이나 궁금한 점이 있으신가요? <small class="optional">선택 · 자유 서술형</small></span></legend>
           <label class="full-field" for="notes">
             <span class="sr-only">상담 전에 미리 전달하고 싶은 사항이나 궁금한 점</span>
             <textarea id="notes" name="notes" rows="5" maxlength="2000" placeholder="예: 사용 중인 기기 사양, 기존 디자인 학습 경험, 그림책 출간 기간, 수강생의 학습 특성 등"></textarea>
