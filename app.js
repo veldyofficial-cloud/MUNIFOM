@@ -69,7 +69,7 @@ function getSubmission() {
   const expectations = data.getAll('expectations').map(String);
   const personality = text('personality');
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     applicantName: text('applicantName'),
     phone: text('phone'),
     location: text('location'),
@@ -83,8 +83,6 @@ function getSubmission() {
     expectationsOther: expectations.includes('기타') ? text('expectationsOther') : '',
     personality,
     personalityOther: personality === '기타' ? text('personalityOther') : '',
-    preferredSchedule: text('preferredSchedule'),
-    alternativeSchedule: text('alternativeSchedule'),
     notes: text('notes'),
   };
 }
@@ -110,23 +108,22 @@ function validate(submission) {
     || phoneDigits.length < 7 || phoneDigits.length > 15) {
     return ['연락처를 확인해 주세요. 해외 연락처는 국가번호를 포함해 주세요.', field('phone')];
   }
+  if (!submission.location) return ['거주 국가 및 도시를 입력해 주세요.', field('location')];
   if (!submission.studentName) return ['수강생 이름을 입력해 주세요.', field('studentName')];
-  if (!validBirthDate(submission.birthDate)) return ['생년월일을 실제 날짜의 숫자 6자리로 입력해 주세요. 예: 150317', field('birthDate')];
-  if (!submission.classType) return ['희망 수업 방식을 선택해 주세요.', group('classType')];
-  if (!submission.classLanguage) return ['희망 수업 언어를 선택해 주세요.', group('classLanguage')];
+  if (!validBirthDate(submission.birthDate)) return ['생년월일을 실제 날짜의 숫자 6자리로 입력해 주세요. 예: 260101', field('birthDate')];
   if (!submission.interests.length) return ['관심 활동을 하나 이상 선택해 주세요.', group('interests')];
   if (submission.interests.includes('기타') && !submission.interestsOther) return ['기타 관심 활동을 입력해 주세요.', field('interestsOther')];
-  if (!submission.expectations.length) return ['기대하는 성과를 하나 이상 선택해 주세요.', group('expectations')];
-  if (submission.expectations.length > 2) return ['기대하는 성과는 최대 2개까지 선택해 주세요.', group('expectations')];
-  if (submission.expectations.includes('기타') && !submission.expectationsOther) return ['기타 기대하는 성과를 입력해 주세요.', field('expectationsOther')];
-  if (!submission.personality) return ['수강생의 평소 성향을 선택해 주세요.', group('personality')];
+  if (!submission.expectations.length) return ['기대하는 변화를 하나 이상 선택해 주세요.', group('expectations')];
+  if (submission.expectations.length > 2) return ['기대하는 변화는 최대 2개까지 선택해 주세요.', group('expectations')];
+  if (submission.expectations.includes('기타') && !submission.expectationsOther) return ['기타 기대하는 변화를 입력해 주세요.', field('expectationsOther')];
   if (submission.personality === '기타' && !submission.personalityOther) return ['수강생의 평소 성향을 직접 입력해 주세요.', field('personalityOther')];
-  if (!submission.preferredSchedule) return ['희망 요일 및 시간을 현지 시간 기준으로 입력해 주세요.', field('preferredSchedule')];
+  if (!submission.classType) return ['희망 수업 방식을 선택해 주세요.', group('classType')];
+  if (!submission.classLanguage) return ['희망 수업 언어를 선택해 주세요.', group('classLanguage')];
 
   const limits = {
     applicantName: 80, location: 160, studentName: 80,
     interestsOther: 300, expectationsOther: 300, personalityOther: 300,
-    preferredSchedule: 300, alternativeSchedule: 300, notes: 2000,
+    notes: 2000,
   };
   for (const [name, limit] of Object.entries(limits)) {
     if (submission[name].length > limit) return ['입력 내용은 ' + limit + '자 이내로 작성해 주세요.', field(name)];
@@ -156,7 +153,7 @@ form.addEventListener('submit', async (event) => {
   if (invalid) return showError(...invalid);
 
   submitButton.disabled = true;
-  submitButton.textContent = '상담 신청서를 보내고 있어요…';
+  submitButton.textContent = '설문을 보내고 있어요…';
   form.setAttribute('aria-busy', 'true');
   try {
     const response = await fetch('https://affinity-universe-studio.vercel.app/api/munifom', {
@@ -174,7 +171,7 @@ form.addEventListener('submit', async (event) => {
     success.focus({ preventScroll: true });
     success.scrollIntoView({ behavior: 'smooth', block: 'center' });
   } catch {
-    showError('신청서를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    showError('설문을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.');
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = submitLabel;

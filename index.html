@@ -7,7 +7,7 @@
   <meta name="description" content="어피니티 유니버스 맞춤 로드맵 사전 설문지. 수강생의 관심사와 성장 속도에 맞는 창작 로드맵을 준비합니다.">
   <title>어피니티 유니버스 | 맞춤 로드맵 사전 설문지</title>
   <link rel="stylesheet" href="styles.css?v=20261215-7">
-  <script src="app.js?v=20261216-1" defer></script>
+  <script src="app.js?v=20261223-1" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -30,7 +30,7 @@
       </div>
       <form id="inquiry-form" novalidate>
         <fieldset class="question">
-          <legend><span class="number">Q1.</span><span>상담을 신청하시는 분의 성함과 연락처를 알려주세요. <small>필수 · 단답형</small></span></legend>
+          <legend><span class="number">Q1.</span><span>상담을 신청하시는 분의 성함과 연락처를 알려주세요. <small>필수</small></span></legend>
           <div class="field-grid">
             <label class="full-field" for="applicant-name">
               <span class="field-label">신청자 성함</span>
@@ -41,11 +41,20 @@
               <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="예: 010-0000-0000" required maxlength="30" aria-describedby="phone-help">
             </label>
           </div>
-          <p id="phone-help" class="help">상담 일정 및 사전 안내를 받으실 수 있는 카카오톡 또는 문자 수신 가능 번호를 입력해 주세요. 해외 연락처는 국가번호를 포함해 주세요.</p>
+          <p id="phone-help" class="help">상담 일정 및 사전 안내를 위해 카카오톡 또는 문자 수신 가능 번호를 입력해 주세요. 해외 연락처는 국가번호를 포함해 주세요.</p>
         </fieldset>
 
         <fieldset class="question">
-          <legend><span class="number">Q2.</span><span>수강생의 기본 정보와 희망하는 수업 방식을 알려주세요. <small>필수 · 단답형 및 단일 선택</small></span></legend>
+          <legend><span class="number">Q2.</span><span>수강생이 현재 거주하는 국가와 도시를 알려주세요. <small>필수</small></span></legend>
+          <label class="full-field" for="location">
+            <span class="field-label">거주 국가 및 도시</span>
+            <input id="location" name="location" type="text" placeholder="예: 대한민국 서울 / 미국 LA / 캐나다 토론토" required maxlength="160" aria-describedby="location-help">
+          </label>
+          <p id="location-help" class="help">거주 지역의 시차를 고려하여 참여 가능한 라이브 클래스 시간을 안내해 드립니다.</p>
+        </fieldset>
+
+        <fieldset class="question">
+          <legend><span class="number">Q3.</span><span>수강생의 기본 정보를 알려주세요. <small>필수</small></span></legend>
           <div class="field-grid">
             <label class="full-field" for="student-name">
               <span class="field-label">수강생 이름</span>
@@ -53,40 +62,20 @@
             </label>
             <label class="full-field" for="birth-date">
               <span class="field-label">생년월일</span>
-              <input id="birth-date" name="birthDate" type="text" inputmode="numeric" placeholder="예: 150317" required minlength="6" maxlength="6" pattern="[0-9]{6}" aria-describedby="birth-date-help">
+              <input id="birth-date" name="birthDate" type="text" inputmode="numeric" placeholder="예: 260101" required minlength="6" maxlength="6" pattern="[0-9]{6}" aria-describedby="birth-date-help">
             </label>
           </div>
-          <p id="birth-date-help" class="help">생년월일은 수강생의 연령 확인 및 동명이인 구분을 위해 수집합니다.</p>
-
-          <div class="question-group">
-            <h3 id="class-type-label">희망 수업 방식</h3>
-            <div class="choices" data-required-group="classType" role="radiogroup" aria-labelledby="class-type-label" aria-required="true">
-              <label class="choice"><input type="radio" name="classType" value="PC 디자인 수업 (Laptop / Desktop)" required><span class="choice-box" aria-hidden="true"></span><span>PC 디자인 수업 (Laptop / Desktop) — 마우스를 활용한 그래픽·웹디자인</span></label>
-              <label class="choice"><input type="radio" name="classType" value="태블릿 드로잉 수업 (iPad / Galaxy Tab)" required><span class="choice-box" aria-hidden="true"></span><span>태블릿 드로잉 수업 (iPad / Galaxy Tab) — 디지털 펜슬을 활용한 드로잉 및 일러스트</span></label>
-              <label class="choice"><input type="radio" name="classType" value="상담 후 결정" required><span class="choice-box" aria-hidden="true"></span><span>상담 후 결정 — 수강생에게 적합한 수업 방식을 추천받고 싶습니다.</span></label>
-            </div>
-          </div>
-
-          <div class="question-group">
-            <h3 id="class-language-label">희망 수업 언어</h3>
-            <div class="choices" data-required-group="classLanguage" role="radiogroup" aria-labelledby="class-language-label" aria-required="true">
-              <label class="choice"><input type="radio" name="classLanguage" value="한국어" required><span class="choice-box" aria-hidden="true"></span><span>한국어</span></label>
-              <label class="choice"><input type="radio" name="classLanguage" value="영어" required><span class="choice-box" aria-hidden="true"></span><span>영어</span></label>
-              <label class="choice"><input type="radio" name="classLanguage" value="한국어/영어 모두 가능" required><span class="choice-box" aria-hidden="true"></span><span>한국어/영어 모두 가능</span></label>
-              <label class="choice"><input type="radio" name="classLanguage" value="상담 후 결정" required><span class="choice-box" aria-hidden="true"></span><span>상담 후 결정</span></label>
-            </div>
-          </div>
+          <p id="birth-date-help" class="help">수강생의 연령에 적합한 커리큘럼 안내 및 그룹 편성을 위해 수집합니다.</p>
         </fieldset>
 
         <fieldset class="question">
-          <legend id="interests-label"><span class="number">Q3.</span><span>수강생이 평소 관심을 보이거나 즐겨 참여하는 활동은 무엇인가요? <small>필수 · 복수 선택 가능</small></span></legend>
+          <legend id="interests-label"><span class="number">Q4.</span><span>수강생은 평소 어떤 활동이나 분야에 관심을 보이나요? <small>필수 / 복수 선택 가능</small></span></legend>
           <div class="choices" data-required-group="interests" role="group" aria-labelledby="interests-label">
             <label class="choice"><input type="checkbox" name="interests" value="그림 그리기, 만들기 등 시각적인 표현 활동"><span class="choice-box" aria-hidden="true"></span><span>그림 그리기, 만들기 등 시각적인 표현 활동</span></label>
-            <label class="choice"><input type="checkbox" name="interests" value="캐릭터 창작, 스토리 구성, 글쓰기 등 창의적인 표현 활동"><span class="choice-box" aria-hidden="true"></span><span>캐릭터 창작, 스토리 구성, 글쓰기 등 창의적인 표현 활동</span></label>
-            <label class="choice"><input type="checkbox" name="interests" value="게임, 애니메이션, 웹툰 등 디지털 콘텐츠에 대한 관심"><span class="choice-box" aria-hidden="true"></span><span>게임, 애니메이션, 웹툰 등 디지털 콘텐츠에 대한 관심</span></label>
-            <label class="choice"><input type="checkbox" name="interests" value="컴퓨터, 태블릿, 디자인 프로그램 등 디지털 도구 활용"><span class="choice-box" aria-hidden="true"></span><span>컴퓨터, 태블릿, 디자인 프로그램 등 디지털 도구 활용</span></label>
-            <label class="choice"><input type="checkbox" name="interests" value="학교 과제, 발표 자료 제작 등 다양한 프로젝트 활동"><span class="choice-box" aria-hidden="true"></span><span>학교 과제, 발표 자료 제작 등 다양한 프로젝트 활동</span></label>
-            <label class="choice"><input type="checkbox" name="interests" value="아직 구체적인 관심 분야를 탐색하는 단계입니다."><span class="choice-box" aria-hidden="true"></span><span>아직 구체적인 관심 분야를 탐색하는 단계입니다.</span></label>
+            <label class="choice"><input type="checkbox" name="interests" value="스토리 구성, 글쓰기 등 창의적인 표현 활동"><span class="choice-box" aria-hidden="true"></span><span>스토리 구성, 글쓰기 등 창의적인 표현 활동</span></label>
+            <label class="choice"><input type="checkbox" name="interests" value="게임, 애니메이션 등 디지털 콘텐츠에 대한 관심"><span class="choice-box" aria-hidden="true"></span><span>게임, 애니메이션 등 디지털 콘텐츠에 대한 관심</span></label>
+            <label class="choice"><input type="checkbox" name="interests" value="컴퓨터, 태블릿 등 디지털 도구 활용"><span class="choice-box" aria-hidden="true"></span><span>컴퓨터, 태블릿 등 디지털 도구 활용</span></label>
+            <label class="choice"><input type="checkbox" name="interests" value="학교 과제, 발표 자료 제작 등 프로젝트 활동"><span class="choice-box" aria-hidden="true"></span><span>학교 과제, 발표 자료 제작 등 프로젝트 활동</span></label>
             <label class="choice"><input type="checkbox" name="interests" value="기타"><span class="choice-box" aria-hidden="true"></span><span>기타</span></label>
           </div>
           <label class="full-field other-field" for="interests-other" hidden>
@@ -96,32 +85,30 @@
         </fieldset>
 
         <fieldset class="question">
-          <legend id="expectations-label"><span class="number">Q4.</span><span>이번 클래스를 통해 가장 기대하는 성과는 무엇인가요? <small>필수 · 복수 선택 가능, 최대 2개</small></span></legend>
+          <legend id="expectations-label"><span class="number">Q5.</span><span>이번 클래스를 통해 가장 기대하는 변화는 무엇인가요? <small>필수 / 최대 2개 선택 가능</small></span></legend>
           <div class="choices" data-required-group="expectations" role="group" aria-labelledby="expectations-label" aria-describedby="expectations-count expectations-limit">
-            <label class="choice"><input type="checkbox" name="expectations" value="창의적 사고와 자기표현 능력 — 스스로 아이디어를 기획하고 자신만의 방식으로 표현하는 것"><span class="choice-box" aria-hidden="true"></span><span>창의적 사고와 자기표현 능력 — 스스로 아이디어를 기획하고 자신만의 방식으로 표현하는 것</span></label>
-            <label class="choice"><input type="checkbox" name="expectations" value="창작 결과물과 성취 경험 — 나만의 그림책 출간, 캐릭터 디자인 등 작품을 완성하는 것"><span class="choice-box" aria-hidden="true"></span><span>창작 결과물과 성취 경험 — 나만의 그림책 출간, 캐릭터 디자인 등 작품을 완성하는 것</span></label>
-            <label class="choice"><input type="checkbox" name="expectations" value="디지털 창작 역량 — 디지털 기기를 단순한 소비 수단이 아닌 창작 도구로 활용하는 것"><span class="choice-box" aria-hidden="true"></span><span>디지털 창작 역량 — 디지털 기기를 단순한 소비 수단이 아닌 창작 도구로 활용하는 것</span></label>
-            <label class="choice"><input type="checkbox" name="expectations" value="관심 분야와 잠재력 발견 — 다양한 창작 활동을 통해 자신의 적성과 강점을 발견하는 것"><span class="choice-box" aria-hidden="true"></span><span>관심 분야와 잠재력 발견 — 다양한 창작 활동을 통해 자신의 적성과 강점을 발견하는 것</span></label>
-            <label class="choice"><input type="checkbox" name="expectations" value="전문적인 디자인 역량 — 디자인의 기초부터 체계적으로 배우고 실력을 발전시키는 것"><span class="choice-box" aria-hidden="true"></span><span>전문적인 디자인 역량 — 디자인의 기초부터 체계적으로 배우고 실력을 발전시키는 것</span></label>
-            <label class="choice"><input type="checkbox" name="expectations" value="학업에 필요한 실용적인 디자인 기술 — 학교 과제, 발표, 프로젝트 등에 디자인 능력을 활용하는 것"><span class="choice-box" aria-hidden="true"></span><span>학업에 필요한 실용적인 디자인 기술 — 학교 과제, 발표, 프로젝트 등에 디자인 능력을 활용하는 것</span></label>
-            <label class="choice"><input type="checkbox" name="expectations" value="아직 잘 모르겠어요. 상담을 통해 함께 알아보고 싶어요."><span class="choice-box" aria-hidden="true"></span><span>아직 잘 모르겠어요. 상담을 통해 함께 알아보고 싶어요.</span></label>
+            <label class="choice"><input type="checkbox" name="expectations" value="스스로 생각하고 표현하는 창의력 향상"><span class="choice-box" aria-hidden="true"></span><span>스스로 생각하고 표현하는 창의력 향상</span></label>
+            <label class="choice"><input type="checkbox" name="expectations" value="그림책 출간 등 작품 완성을 통한 성취 경험"><span class="choice-box" aria-hidden="true"></span><span>그림책 출간 등 작품 완성을 통한 성취 경험</span></label>
+            <label class="choice"><input type="checkbox" name="expectations" value="디지털 기기의 창의적 활용 능력"><span class="choice-box" aria-hidden="true"></span><span>디지털 기기의 창의적 활용 능력</span></label>
+            <label class="choice"><input type="checkbox" name="expectations" value="체계적이고 전문적인 디자인 실력 향상"><span class="choice-box" aria-hidden="true"></span><span>체계적이고 전문적인 디자인 실력 향상</span></label>
+            <label class="choice"><input type="checkbox" name="expectations" value="학교 과제 및 프로젝트에 활용할 수 있는 디지털 실무 역량"><span class="choice-box" aria-hidden="true"></span><span>학교 과제 및 프로젝트에 활용할 수 있는 디지털 실무 역량</span></label>
             <label class="choice"><input type="checkbox" name="expectations" value="기타"><span class="choice-box" aria-hidden="true"></span><span>기타</span></label>
           </div>
           <p id="expectations-count" class="help" aria-live="polite">0 / 2개 선택</p>
           <p id="expectations-limit" class="selection-notice" role="status" hidden>최대 2개까지 선택할 수 있습니다. 다른 항목을 선택하려면 기존 선택을 해제해 주세요.</p>
           <label class="full-field other-field" for="expectations-other" hidden>
-            <span class="field-label">기타 기대하는 성과</span>
+            <span class="field-label">기타 기대하는 변화</span>
             <input id="expectations-other" name="expectationsOther" type="text" placeholder="직접 입력" maxlength="300" data-other-for="expectations" disabled>
           </label>
         </fieldset>
 
         <fieldset class="question">
-          <legend id="personality-label"><span class="number">Q5.</span><span>수강생의 평소 성향은 어떤 편인가요? <small>필수 · 단일 선택</small></span></legend>
-          <div class="choices" data-required-group="personality" role="radiogroup" aria-labelledby="personality-label" aria-required="true">
-            <label class="choice"><input type="radio" name="personality" value="차분하고 신중한 편입니다." required><span class="choice-box" aria-hidden="true"></span><span>차분하고 신중한 편입니다.</span></label>
-            <label class="choice"><input type="radio" name="personality" value="활발하고 자기표현에 적극적인 편입니다." required><span class="choice-box" aria-hidden="true"></span><span>활발하고 자기표현에 적극적인 편입니다.</span></label>
-            <label class="choice"><input type="radio" name="personality" value="처음에는 낯을 가리지만 익숙해지면 활발해지는 편입니다." required><span class="choice-box" aria-hidden="true"></span><span>처음에는 낯을 가리지만 익숙해지면 활발해지는 편입니다.</span></label>
-            <label class="choice"><input type="radio" name="personality" value="기타" required><span class="choice-box" aria-hidden="true"></span><span>기타</span></label>
+          <legend id="personality-label"><span class="number">Q6.</span><span>수강생의 평소 성향은 어떤 편인가요? <small class="optional">선택</small></span></legend>
+          <div class="choices" role="radiogroup" aria-labelledby="personality-label">
+            <label class="choice"><input type="radio" name="personality" value="차분하고 신중한 편입니다."><span class="choice-box" aria-hidden="true"></span><span>차분하고 신중한 편입니다.</span></label>
+            <label class="choice"><input type="radio" name="personality" value="활발하고 자기표현에 적극적인 편입니다."><span class="choice-box" aria-hidden="true"></span><span>활발하고 자기표현에 적극적인 편입니다.</span></label>
+            <label class="choice"><input type="radio" name="personality" value="처음에는 낯을 가리지만 익숙해지면 활발해지는 편입니다."><span class="choice-box" aria-hidden="true"></span><span>처음에는 낯을 가리지만 익숙해지면 활발해지는 편입니다.</span></label>
+            <label class="choice"><input type="radio" name="personality" value="기타"><span class="choice-box" aria-hidden="true"></span><span>기타</span></label>
           </div>
           <label class="full-field other-field" for="personality-other" hidden>
             <span class="field-label">기타 수강생 성향</span>
@@ -130,23 +117,27 @@
         </fieldset>
 
         <fieldset class="question">
-          <legend><span class="number">Q6.</span><span>정규 수업은 주 1회 고정 일정으로 진행됩니다. 참여 가능한 요일과 시간대를 알려주세요. <small>필수 · 단답형</small></span></legend>
-          <p id="schedule-timezone-help" class="help before-fields">수강생이 거주하는 지역의 현지 시간 기준으로 작성해 주세요.</p>
-          <div class="field-stack">
-            <label class="full-field" for="preferred-schedule">
-              <span class="field-label">희망 요일 및 시간</span>
-              <input id="preferred-schedule" name="preferredSchedule" type="text" placeholder="예: 화요일 오후 5시 / 토요일 오후 2시" required maxlength="300" aria-describedby="schedule-timezone-help schedule-help">
-            </label>
-            <label class="full-field" for="alternative-schedule">
-              <span class="field-label">그 외 가능한 일정 <span class="field-optional">선택</span></span>
-              <input id="alternative-schedule" name="alternativeSchedule" type="text" placeholder="예: 평일 오후 4시 이후 / 주말 오전" maxlength="300" aria-describedby="schedule-timezone-help schedule-help">
-            </label>
+          <legend><span class="number">Q7.</span><span>희망하는 수업 방식과 언어를 알려주세요. <small>필수</small></span></legend>
+          <div class="question-group">
+            <h3 id="class-type-label">희망 수업 방식</h3>
+            <div class="choices" data-required-group="classType" role="radiogroup" aria-labelledby="class-type-label" aria-required="true">
+            <label class="choice"><input type="radio" name="classType" value="PC 디자인 수업 (Laptop / Desktop)" required><span class="choice-box" aria-hidden="true"></span><span>PC 디자인 수업 (Laptop / Desktop) — 마우스를 활용한 그래픽·웹디자인</span></label>
+            <label class="choice"><input type="radio" name="classType" value="태블릿 드로잉 수업 (iPad / Galaxy Tab)" required><span class="choice-box" aria-hidden="true"></span><span>태블릿 드로잉 수업 (iPad / Galaxy Tab) — 디지털 펜슬을 활용한 드로잉 및 일러스트</span></label>
+            <label class="choice"><input type="radio" name="classType" value="상담 후 결정" required><span class="choice-box" aria-hidden="true"></span><span>상담 후 결정 — 수강생에게 적합한 수업 방식을 추천받고 싶습니다.</span></label>
+            </div>
           </div>
-          <p id="schedule-help" class="help">가능한 시간대를 여러 개 알려주시면 클래스 매칭에 도움이 됩니다. 정확한 일정은 상담 후 조율할 수 있습니다.</p>
+          <div class="question-group">
+            <h3 id="class-language-label">희망 수업 언어</h3>
+            <div class="choices" data-required-group="classLanguage" role="radiogroup" aria-labelledby="class-language-label" aria-required="true">
+            <label class="choice"><input type="radio" name="classLanguage" value="한국어" required><span class="choice-box" aria-hidden="true"></span><span>한국어</span></label>
+            <label class="choice"><input type="radio" name="classLanguage" value="영어" required><span class="choice-box" aria-hidden="true"></span><span>영어</span></label>
+            <label class="choice"><input type="radio" name="classLanguage" value="상담 후 결정" required><span class="choice-box" aria-hidden="true"></span><span>상담 후 결정</span></label>
+            </div>
+          </div>
         </fieldset>
 
         <fieldset class="question">
-          <legend><span class="number">Q7.</span><span>상담 전에 미리 전달하고 싶은 사항이나 궁금한 점이 있으신가요? <small class="optional">선택 · 자유 서술형</small></span></legend>
+          <legend><span class="number">Q8.</span><span>상담 전에 미리 전달하고 싶은 사항이나 궁금한 점이 있으신가요? <small class="optional">선택</small></span></legend>
           <label class="full-field" for="notes">
             <span class="sr-only">상담 전에 미리 전달하고 싶은 사항이나 궁금한 점</span>
             <textarea id="notes" name="notes" rows="5" maxlength="2000" placeholder="예: 사용 중인 기기 사양, 기존 디자인 학습 경험, 그림책 출간 기간, 수강생의 학습 특성 등"></textarea>
@@ -155,13 +146,13 @@
 
         <div class="form-end">
           <div id="form-error" class="form-error" role="alert" hidden></div>
-          <button id="submit-button" type="submit">상담 신청하기</button>
+          <button id="submit-button" type="submit">맞춤 로드맵 사전 설문 제출하기</button>
         </div>
       </form>
 
       <section id="success" class="success" hidden tabindex="-1" aria-live="polite">
         <div class="success-icon" aria-hidden="true">✓</div>
-        <h2>상담 신청이 완료되었습니다.</h2>
+        <h2>사전 설문 제출이 완료되었습니다.</h2>
         <p>작성해 주신 내용을 바탕으로 수강생에게 가장 적합한 창작 로드맵을 준비해 곧 연락드리겠습니다.</p>
         <p>감사합니다.</p>
         <p>어피니티 유니버스 드림</p>
