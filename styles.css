@@ -238,7 +238,8 @@ main { width: min(896px, calc(100% - 48px)); margin: 0 auto 24px; }
 }
 
 .form-end p, .success p { margin: 0 0 16px; color: var(--muted); }
-.success p { overflow-wrap: anywhere; }
+.success h2, .success p { word-break: keep-all; overflow-wrap: anywhere; }
+.success p { margin-bottom: 24px; line-height: 1.5; }
 .form-end button, .success button {
   min-height: 44px;
   padding: 8px 20px;
@@ -307,6 +308,8 @@ main { width: min(896px, calc(100% - 48px)); margin: 0 auto 24px; }
   .intro-art .gif-frame { width: min(224px, 58vw); }
 
   .intro, .form-heading, .question, .form-end, .success { padding-inline: 16px; }
+  .success { padding-inline: 32px; }
+  .success h2 { font-size: 20px; }
   .field-grid { grid-template-columns: minmax(0, 1fr); }
   .question small { margin: 6px 0 0; font-size: 12px; }
   .full-field input, .full-field textarea { font-size: 16px; padding-inline: 12px; }
